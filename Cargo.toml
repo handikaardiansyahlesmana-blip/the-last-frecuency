@@ -1,0 +1,25 @@
+[package]
+name = "the-last-frequency"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = { version = "0.20", default-features = false, features = [
+    "std",
+    "default_app",
+    "bevy_window",
+    "bevy_winit",
+    "3d_bevy_render",
+    "webgl2",
+    "web",
+] }
+avian3d = { version = "0.8", default-features = false, features = ["3d", "parry-f32", "xpbd_joints"] }
+kira = { version = "0.12", default-features = false, features = ["cpal"] }
+wasm-bindgen = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

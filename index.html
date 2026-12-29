@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>The Last Frequency</title>
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<div id="stage"><canvas id="game"></canvas></div>
+<div id="vignette"></div>
+
+<div id="hud" hidden>
+  <div id="objective"></div>
+  <div id="battery">Senter <span></span></div>
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="subtitle"></div>
+  <div id="touch">
+    <div id="stick"><i></i></div>
+    <button data-cmd="interact" class="b1">Aksi</button>
+    <button data-cmd="flashlight" class="b2">Senter</button>
+    <button id="run" class="b3">Lari</button>
+    <button id="bag" class="b4">Tas</button>
+    <button id="pause" class="b5">II</button>
+  </div>
+</div>
+
+<div id="overlay">
+  <section id="loading"><h1>THE LAST FREQUENCY</h1><p id="status">Memuat...</p></section>
+  <section id="main" hidden>
+    <h1>THE LAST FREQUENCY</h1>
+    <p>Chapter 1: The Signal</p>
+    <button id="new">Game Baru</button>
+    <button id="continue">Lanjutkan</button>
+    <button data-go="settings">Pengaturan</button>
+    <button data-go="credits">Kredit</button>
+  </section>
+  <section id="paused" hidden>
+    <h2>Jeda</h2>
+    <button data-close>Kembali</button>
+    <button data-go="settings">Pengaturan</button>
+    <button data-reload>Menu Utama</button>
+  </section>
+  <section id="settings" hidden>
+    <h2>Pengaturan</h2>
+    <label>Grafis <select id="quality"><option value="0">Low</option><option value="1">Medium</option><option value="2">High</option><option value="3">Ultra</option></select></label>
+    <label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+    <label>Kecerahan <input id="brightness" type="range" min="0.3" max="4" step="0.1" value="1"></label>
+    <label>Sensitivitas <input id="sensitivity" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+    <label>Guncangan kamera <input id="bob" type="range" min="0" max="1" step="0.1" value="1"></label>
+    <label>Ukuran tombol <input id="size" type="range" min="0.7" max="1.4" step="0.05" value="1"></label>
+    <label>Subtitle <input id="subs" type="checkbox" checked></label>
+    <button id="back">Kembali</button>
+  </section>
+  <section id="credits" hidden>
+    <h2>Kredit</h2>
+    <p>Dibuat dengan Rust, Bevy, Avian, dan Kira. Semua tekstur dan suara dibuat lewat kode.</p>
+    <button data-go="main">Kembali</button>
+  </section>
+  <section id="document" hidden><p></p><button data-close>Tutup</button></section>
+  <section id="radio" hidden>
+    <h2>Radio</h2>
+    <output>88.0</output>
+    <input type="range" min="88" max="108" step="0.1" value="88">
+    <button id="tune">Dengarkan</button>
+    <button data-close>Tutup</button>
+  </section>
+  <section id="keypad" hidden>
+    <h2>Kode pintu</h2>
+    <input type="text" inputmode="numeric" maxlength="4" autocomplete="off">
+    <button id="enter">Masuk</button>
+    <button data-close>Tutup</button>
+  </section>
+  <section id="ending" hidden>
+    <h2>Chapter 1 selesai</h2>
+    <p>Di ujung lorong, radio di sakumu menyala. Suara adikmu berbisik: "Kamu bukan yang pertama datang, Kak."</p>
+    <button data-reload>Menu Utama</button>
+  </section>
+</div>
+<script src="web/script.js"></script>
+<script type="module" src="web/boot.js"></script>
+</body>
+</html>
